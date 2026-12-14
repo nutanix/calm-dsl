@@ -7,6 +7,7 @@ from jinja2 import Environment, PackageLoader
 from .schema import validate_config
 from .init_config import get_init_config_handle
 from .constants import CONFIG
+from .env_config import parse_verify_ssl
 from calm.dsl.tools import make_file_dir
 from calm.dsl.log import get_logging_handle
 
@@ -166,6 +167,8 @@ class ConfigFileParser:
                     connection_config[k] = self._CONFIG_PARSER_OBJECT[
                         "CONNECTION"
                     ].getint(k)
+                elif k == CONFIG.CONNECTION.VERIFY_SSL:
+                    connection_config[k] = parse_verify_ssl(v)
                 else:
                     connection_config[k] = v
 

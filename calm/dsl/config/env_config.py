@@ -3,6 +3,20 @@ import os
 from .constants import ENV_CONFIG, CONFIG
 
 
+def parse_verify_ssl(value):
+    """'true'/'false' -> bool, anything else is taken as a CA bundle path"""
+
+    if isinstance(value, bool):
+        return value
+
+    value = str(value).strip()
+    if value.lower() in ("true", "yes", "on", "1"):
+        return True
+    if value.lower() in ("false", "no", "off", "0", ""):
+        return False
+    return value
+
+
 class EnvConfig:
     pc_ip = os.environ.get(ENV_CONFIG.SERVER.HOST) or ""
     pc_port = os.environ.get(ENV_CONFIG.SERVER.PORT) or ""
@@ -21,6 +35,7 @@ class EnvConfig:
     connection_timeout = os.environ.get(ENV_CONFIG.CONNECTION.CONNECTION_TIMEOUT) or ""
     read_timeout = os.environ.get(ENV_CONFIG.CONNECTION.READ_TIMEOUT) or ""
     retries_enabled = os.environ.get(ENV_CONFIG.CONNECTION.RETRIES_ENABLED) or ""
+    verify_ssl = os.environ.get(ENV_CONFIG.CONNECTION.VERIFY_SSL) or ""
 
     @classmethod
     def is_compile_secret(cls):
@@ -91,5 +106,8 @@ class EnvConfig:
             config[CONFIG.CONNECTION.RETRIES_ENABLED] = (
                 cls.retries_enabled.lower() == "true"
             )
+
+        if cls.verify_ssl:
+            config[CONFIG.CONNECTION.VERIFY_SSL] = parse_verify_ssl(cls.verify_ssl)
 
         return config

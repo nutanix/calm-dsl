@@ -17,6 +17,7 @@ class CONFIG:
         CONNECTION_TIMEOUT = "connection_timeout"
         RETRIES_ENABLED = "retries_enabled"
         READ_TIMEOUT = "read_timeout"
+        VERIFY_SSL = "verify_ssl"
 
     class LOG(IterableConstants):
         LEVEL = "level"
@@ -66,6 +67,7 @@ class ENV_CONFIG:
         CONNECTION_TIMEOUT = "CALM_DSL_CONNECTION_TIMEOUT"
         RETRIES_ENABLED = "CALM_DSL_RETRIES_ENABLED"
         READ_TIMEOUT = "CALM_DSL_READ_TIMEOUT"
+        VERIFY_SSL = "CALM_DSL_VERIFY_SSL"
 
     class LOG(IterableConstants):
         LEVEL = "CALM_DSL_LOG_LEVEL"

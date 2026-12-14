@@ -214,10 +214,14 @@ class Connection:
         Returns:
             (tuple (requests.Response, dict)): Response
         """
+        connection_config = get_context().get_connection_config()
+
+        # verify_ssl (True or a CA bundle path) overrides the caller's value
+        if connection_config.get("verify_ssl"):
+            verify = connection_config["verify_ssl"]
+
         timeout = kwargs.get("timeout", None)
         if not timeout:
-            context = get_context()
-            connection_config = context.get_connection_config()
             timeout = (
                 connection_config["connection_timeout"],
                 connection_config["read_timeout"],
