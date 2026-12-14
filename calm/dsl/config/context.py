@@ -12,6 +12,7 @@ LOG = get_logging_handle(__name__)
 DEFAULT_RETRIES_ENABLED = True
 DEFAULT_CONNECTION_TIMEOUT = 5
 DEFAULT_READ_TIMEOUT = 30
+DEFAULT_VERIFY_SSL = False
 DEFAULT_LOG_LEVEL = "INFO"
 
 
@@ -356,6 +357,7 @@ def get_default_connection_config():
         "connection_timeout": DEFAULT_CONNECTION_TIMEOUT,
         "read_timeout": DEFAULT_READ_TIMEOUT,
         "retries_enabled": DEFAULT_RETRIES_ENABLED,
+        "verify_ssl": DEFAULT_VERIFY_SSL,
     }
 
 
